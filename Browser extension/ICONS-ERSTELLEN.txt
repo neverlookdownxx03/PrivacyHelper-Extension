@@ -1,0 +1,34 @@
+═══════════════════════════════════════════════════════════════
+  WICHTIG: Icons erstellen - So geht's am schnellsten!
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: Die Extension kann nicht geladen werden, weil die Icons fehlen.
+
+LÖSUNG (2 Minuten):
+
+1. Öffnen Sie die Datei "create-icons-simple.html" in Ihrem Browser
+   (Doppelklick genügt)
+
+2. Klicken Sie auf den Button "Alle Icons generieren und herunterladen"
+
+3. Die 3 Dateien werden automatisch heruntergeladen:
+   - icon16.png
+   - icon48.png
+   - icon128.png
+
+4. Verschieben Sie diese 3 Dateien in den Ordner "icons" 
+   (im Extension-Verzeichnis)
+
+5. Laden Sie die Extension in Chrome neu:
+   - chrome://extensions/
+   - Klicken Sie auf das Aktualisieren-Symbol bei Ihrer Extension
+
+FERTIG! ✅
+
+═══════════════════════════════════════════════════════════════
+
+ALTERNATIVE: Falls die HTML-Datei nicht funktioniert, können Sie
+auch "create-icons.html" verwenden (funktioniert genauso).
+
+═══════════════════════════════════════════════════════════════
+

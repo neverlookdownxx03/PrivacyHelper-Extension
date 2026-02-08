@@ -1,0 +1,36 @@
+═══════════════════════════════════════════════════════════════
+  ⚡ SCHNELL-LÖSUNG: Icons erstellen
+═══════════════════════════════════════════════════════════════
+
+WÄHLEN SIE EINE METHODE:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+METHODE 1: HTML-Datei (EINFACHSTE - Empfohlen!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Doppelklick auf: create-icons-simple.html
+2. Button klicken: "Alle Icons generieren und herunterladen"
+3. Die 3 Dateien (icon16.png, icon48.png, icon128.png) 
+   in den Ordner "icons" verschieben
+4. Fertig!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+METHODE 2: Python-Skript (Falls Python installiert)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Terminal öffnen in diesem Ordner
+2. Ausführen: python create-icons.py
+3. Falls Pillow fehlt: pip install Pillow
+4. Fertig!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WICHTIG: Die 3 Icon-Dateien MÜSSEN im "icons" Ordner sein:
+  ✓ icons/icon16.png
+  ✓ icons/icon48.png
+  ✓ icons/icon128.png
+
+Dann Extension in Chrome neu laden!
+
+═══════════════════════════════════════════════════════════════
+

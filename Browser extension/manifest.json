@@ -1,0 +1,110 @@
+{
+  "manifest_version": 3,
+  "name": "Privacy Guard für KI-Chatbots",
+  "version": "1.0.0",
+  "description": "Ersetzt automatisch Telefonnummern und E-Mail-Adressen durch Platzhalter in KI-Chatbots",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://bard.google.com/*",
+    "https://gemini.google.com/*",
+    "https://www.gemini.google.com/*",
+    "https://aistudio.google.com/*",
+    "https://claude.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://poe.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://www.bing.com/*",
+    "https://you.com/*",
+    "https://www.you.com/*",
+    "https://character.ai/*",
+    "https://www.character.ai/*",
+    "https://huggingface.co/*",
+    "https://chat.huggingface.co/*",
+    "https://www.huggingface.co/*",
+    "https://pi.ai/*",
+    "https://www.pi.ai/*",
+    "https://chat.mistral.ai/*",
+    "https://www.mistral.ai/*",
+    "https://groq.com/*",
+    "https://www.groq.com/*",
+    "https://together.ai/*",
+    "https://www.together.ai/*",
+    "https://replicate.com/*",
+    "https://www.replicate.com/*",
+    "https://cohere.com/*",
+    "https://www.cohere.com/*",
+    "https://julius.ai/*",
+    "https://www.julius.ai/*",
+    "https://chat.forefront.ai/*",
+    "https://www.forefront.ai/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://bard.google.com/*",
+        "https://gemini.google.com/*",
+        "https://www.gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://claude.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://poe.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.bing.com/*",
+        "https://you.com/*",
+        "https://www.you.com/*",
+        "https://character.ai/*",
+        "https://www.character.ai/*",
+        "https://huggingface.co/*",
+        "https://chat.huggingface.co/*",
+        "https://www.huggingface.co/*",
+        "https://pi.ai/*",
+        "https://www.pi.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://www.mistral.ai/*",
+        "https://groq.com/*",
+        "https://www.groq.com/*",
+        "https://together.ai/*",
+        "https://www.together.ai/*",
+        "https://replicate.com/*",
+        "https://www.replicate.com/*",
+        "https://cohere.com/*",
+        "https://www.cohere.com/*",
+        "https://julius.ai/*",
+        "https://www.julius.ai/*",
+        "https://chat.forefront.ai/*",
+        "https://www.forefront.ai/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
+

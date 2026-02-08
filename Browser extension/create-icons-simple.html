@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon Generator - Einfach</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.02);
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e7f3ff;
+      border-left: 4px solid #667eea;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #333;
+    }
+    .status.success {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+    }
+    .preview {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    canvas {
+      border: 2px solid #ddd;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ Privacy Guard Icons</h1>
+    <p class="subtitle">Klicken Sie auf den Button, um alle benötigten Icons herunterzuladen</p>
+    
+    <button onclick="generateAllIcons()">📥 Alle Icons generieren und herunterladen</button>
+    
+    <div id="status"></div>
+    
+    <div class="preview" id="preview"></div>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Hintergrund
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Schild
+      ctx.fillStyle = 'white';
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const shieldSize = size * 0.55;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY - shieldSize * 0.45);
+      ctx.lineTo(centerX + shieldSize * 0.35, centerY - shieldSize * 0.15);
+      ctx.lineTo(centerX + shieldSize * 0.35, centerY + shieldSize * 0.15);
+      ctx.lineTo(centerX, centerY + shieldSize * 0.45);
+      ctx.lineTo(centerX - shieldSize * 0.35, centerY + shieldSize * 0.15);
+      ctx.lineTo(centerX - shieldSize * 0.35, centerY - shieldSize * 0.15);
+      ctx.closePath();
+      ctx.fill();
+
+      // Häkchen
+      if (size >= 32) {
+        ctx.strokeStyle = '#667eea';
+        ctx.lineWidth = Math.max(1, size / 12);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(centerX - shieldSize * 0.2, centerY);
+        ctx.lineTo(centerX - shieldSize * 0.05, centerY + shieldSize * 0.12);
+        ctx.lineTo(centerX + shieldSize * 0.2, centerY - shieldSize * 0.12);
+        ctx.stroke();
+      }
+    }
+
+    function downloadIcon(size) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        drawIcon(canvas, size);
+        
+        canvas.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          resolve();
+        }, 'image/png');
+      });
+    }
+
+    async function generateAllIcons() {
+      const status = document.getElementById('status');
+      const preview = document.getElementById('preview');
+      const button = event.target;
+      
+      button.disabled = true;
+      button.textContent = '⏳ Generiere Icons...';
+      status.innerHTML = '<p>Icons werden generiert...</p>';
+      preview.innerHTML = '';
+
+      const sizes = [16, 48, 128];
+      
+      for (let i = 0; i < sizes.length; i++) {
+        const size = sizes[i];
+        await downloadIcon(size);
+        
+        // Vorschau hinzufügen
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        drawIcon(canvas, size);
+        const previewItem = document.createElement('div');
+        previewItem.innerHTML = `<div style="text-align:center;margin-bottom:10px;"><strong>${size}x${size}</strong></div>`;
+        previewItem.appendChild(canvas);
+        preview.appendChild(previewItem);
+        
+        // Kurze Pause zwischen Downloads
+        await new Promise(resolve => setTimeout(resolve, 300));
+      }
+
+      status.className = 'status success';
+      status.innerHTML = `
+        <p><strong>✅ Erfolg!</strong></p>
+        <p>Alle 3 Icons wurden heruntergeladen.</p>
+        <p style="margin-top:10px;"><strong>Wichtig:</strong> Speichern Sie die Dateien im <code>icons/</code> Ordner Ihrer Extension!</p>
+        <p>Dateinamen müssen genau sein: <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code></p>
+      `;
+      
+      button.disabled = false;
+      button.textContent = '📥 Alle Icons generieren und herunterladen';
+    }
+  </script>
+</body>
+</html>
+

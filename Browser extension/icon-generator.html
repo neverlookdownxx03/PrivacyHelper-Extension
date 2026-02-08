@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Guard Icon Generator</h1>
+  <p>Klicken Sie auf die Buttons, um die Icons zu generieren und herunterzuladen.</p>
+  
+  <div>
+    <button onclick="generateIcon(16)">16x16 generieren</button>
+    <button onclick="generateIcon(48)">48x48 generieren</button>
+    <button onclick="generateIcon(128)">128x128 generieren</button>
+  </div>
+
+  <canvas id="iconCanvas"></canvas>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.getElementById('iconCanvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Hintergrund mit Gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Schild-Symbol zeichnen
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'white';
+      ctx.lineWidth = size / 12;
+
+      // Schild-Form
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const shieldSize = size * 0.6;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY - shieldSize * 0.4);
+      ctx.lineTo(centerX + shieldSize * 0.3, centerY - shieldSize * 0.2);
+      ctx.lineTo(centerX + shieldSize * 0.3, centerY + shieldSize * 0.2);
+      ctx.lineTo(centerX, centerY + shieldSize * 0.4);
+      ctx.lineTo(centerX - shieldSize * 0.3, centerY + shieldSize * 0.2);
+      ctx.lineTo(centerX - shieldSize * 0.3, centerY - shieldSize * 0.2);
+      ctx.closePath();
+      ctx.fill();
+
+      // Häkchen
+      if (size >= 48) {
+        ctx.strokeStyle = '#667eea';
+        ctx.lineWidth = size / 16;
+        ctx.beginPath();
+        ctx.moveTo(centerX - shieldSize * 0.15, centerY);
+        ctx.lineTo(centerX - shieldSize * 0.05, centerY + shieldSize * 0.1);
+        ctx.lineTo(centerX + shieldSize * 0.15, centerY - shieldSize * 0.1);
+        ctx.stroke();
+      }
+
+      // Download
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon${size}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>
+
